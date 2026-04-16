@@ -13,3 +13,4 @@ public class Vacancy {
         this.company = company;
     }
 }
+

@@ -39,3 +39,4 @@ public class VacancyResource {
         return "created";
     }
 }
+

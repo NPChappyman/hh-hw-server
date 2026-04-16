@@ -15,13 +15,13 @@ public class LoggingFilter implements ReaderInterceptor {
     @Override
     public Object aroundReadFrom(ReaderInterceptorContext ctx) throws java.io.IOException {
 
-        // 🔥 читаем body
+
         byte[] buffer = ctx.getInputStream().readAllBytes();
 
         System.out.println("========== REQUEST ==========");
         System.out.println("На сервер поступил запрос");
 
-        // 🔥 headers (в Jersey ReaderInterceptorContext они доступны так)
+
         MultivaluedMap<String, String> headers = ctx.getHeaders();
 
         System.out.println("Заголовки:");
@@ -36,7 +36,7 @@ public class LoggingFilter implements ReaderInterceptor {
             System.out.println("(нет заголовков)");
         }
 
-        // 🔥 body
+
         System.out.println("\nТело запроса:");
 
         String body = new String(buffer, StandardCharsets.UTF_8);
@@ -55,3 +55,4 @@ public class LoggingFilter implements ReaderInterceptor {
         return ctx.proceed();
     }
 }
+
